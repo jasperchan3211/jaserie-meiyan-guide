@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check invoices – Jaserie Finance sheet</title>
+<meta name="description" content="A short guide for checking invoices in the Jaserie Finance sheet: open the link, check the PDF, tick Checked, wait for green.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="assets/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Montserrat';font-weight:400 800;font-style:normal;font-display:swap;src:url(assets/Montserrat.woff2) format('woff2')}
+:root{
+  --navy:#02094B; --navy-2:#3A4075; --navy-3:#5B6190; --line:#DDE1EC; --line-2:#EEF0F6;
+  --camel:#CEAA7E; --camel-ink:#7A5524; --cream:#FFF7EF; --cream-2:#FBF3E7;
+  --coral:#E85D48; --coral-ink:#B03A26; --coral-tint:#FDEDEA;
+  --yellow:#FFF0B8; --yellow-pill:#F5C518; --green:#C9EFD9; --green-ink:#17714A;
+  --link:#1A4FD6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat','Avenir Next','Segoe UI',sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--navy);background:#fff;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+::selection{background:var(--camel);color:var(--navy)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:.08em}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,7.4vw,3.75rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.6rem,4.6vw,2.25rem)}
+h3{font-size:1.15rem;letter-spacing:-.015em;line-height:1.25}
+p{margin:0}
+strong,b{font-weight:700}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(1rem,4.5vw,2rem)}
+section{padding:clamp(2.75rem,7vw,4.5rem) 0 0}
+section>.wrap>h2+p{margin-top:.75rem;max-width:62ch;color:var(--navy-2)}
+main .body{margin-top:1.75rem}
+svg.i{flex:none;width:1.25em;height:1.25em}
+
+/* hero */
+.hero{background:var(--cream);padding:clamp(2.25rem,7vw,4.5rem) 0 clamp(2rem,5vw,3.25rem)}
+.hero .lead{margin-top:1.1rem;font-size:clamp(1.08rem,2.6vw,1.3rem);line-height:1.5;max-width:44ch;color:var(--navy-2)}
+.steps{list-style:none;margin:clamp(1.75rem,5vw,2.75rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy)}
+.steps li{padding:1.1rem 1.25rem 0 0;counter-increment:s}
+.steps li+li{padding-left:1.25rem;border-left:1px solid #E6D6BF}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:2.5rem;line-height:1;letter-spacing:-.04em;color:var(--camel-ink)}
+.steps li:last-child::before{color:var(--green-ink)}
+.steps b{display:block;margin-top:.5rem;font-weight:800;font-size:1.15rem;letter-spacing:-.015em}
+.steps span{display:block;margin-top:.25rem;font-size:.98rem;line-height:1.45;color:var(--navy-2)}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:.5rem;padding:.9rem 0;border-left:0}
+  .steps li+li{border-top:1px solid #E6D6BF}
+  .steps li::before{grid-row:1/3;font-size:2.1rem}
+  .steps b{margin-top:0}
+}
+.toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem;padding:0;list-style:none}
+.toc a{display:block;padding:.45rem .85rem;border:1px solid #E0CDB1;border-radius:999px;background:#fff;color:var(--navy);font-size:.9rem;font-weight:600;text-decoration:none}
+.toc a:hover{border-color:var(--navy)}
+
+/* video */
+.video{margin-inline:0;margin-bottom:0}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy);border-radius:12px;box-shadow:0 18px 40px -22px rgba(2,9,75,.55)}
+.video figcaption{margin-top:.75rem;font-size:.92rem;color:var(--navy-3);font-weight:500}
+
+/* diagram */
+.diagram{border:1px solid var(--line);border-radius:10px;padding:clamp(.5rem,2vw,1.25rem);background:#fff}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram .tall{display:none;max-width:340px;margin:0 auto}
+@media (max-width:860px){.diagram .wide{display:none}.diagram .tall{display:block}}
+.d-name{font-weight:700;font-size:15px;fill:var(--navy);letter-spacing:-.01em}
+.d-sub{font-weight:500;font-size:12px;fill:var(--navy-3)}
+.d-tag{font-weight:800;font-size:9px;letter-spacing:.08em}
+.d-leg{font-weight:600;font-size:12px;fill:var(--navy-2)}
+
+/* columns */
+.cols{border-top:2px solid var(--navy)}
+.col{display:grid;grid-template-columns:3.25rem minmax(0,15rem) minmax(0,1fr);gap:.25rem 1.25rem;padding:1.1rem 0;border-bottom:1px solid var(--line);align-items:start}
+.col .l{display:grid;place-items:center;height:2.5rem;border-radius:6px;background:var(--cream-2);border:1px solid #E6D6BF;font-weight:800;font-size:1.05rem}
+.col .l.old{background:#F4F5FA;border-color:var(--line);font-size:.85rem}
+.col h3{padding-top:.1rem}
+.who{display:inline-block;margin-top:.4rem;padding:.12rem .55rem;border-radius:4px;font-size:.78rem;font-weight:700;background:#EEF0F7;color:var(--navy-2)}
+.who.you{background:var(--navy);color:#fff}
+.col p{font-size:1rem;color:var(--navy-2)}
+.col p+p{margin-top:.4rem}
+.tagnew{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:4px;background:var(--coral);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.04em;vertical-align:.15em}
+@media (max-width:700px){
+  .col{grid-template-columns:3rem minmax(0,1fr)}
+  .col>div:last-child{grid-column:1/-1;margin-top:.35rem}
+}
+
+/* status */
+.statuses{display:grid;gap:.6rem}
+.st{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:.4rem 1.5rem;align-items:center;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.st.y{background:var(--yellow);border-color:#EAD27A}
+.st.g{background:var(--green);border-color:#9AD9B8}
+.pill{display:inline-flex;align-items:center;min-height:1.9rem;padding:.2rem .8rem;border-radius:999px;font-size:.88rem;font-weight:700;line-height:1.25}
+.pill.need{background:var(--yellow-pill);color:#3B2E00}
+.pill.draft{background:#fff;border:1.5px solid var(--navy)}
+.pill.done{background:var(--green-ink);color:#fff}
+.pill.warn{background:#fff;border:1.5px solid var(--coral-ink);color:var(--coral-ink)}
+.st small{display:block;margin-top:.4rem;font-size:.8rem;font-weight:600;color:var(--navy-2)}
+.st p{font-size:1rem}
+.st p b{font-weight:800}
+@media (max-width:700px){.st{grid-template-columns:1fr}}
+
+/* checklist */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.checks{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.checks li{border-bottom:1px solid var(--line)}
+.checks label{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.9rem;padding:1rem 0;cursor:pointer}
+.checks input{appearance:none;-webkit-appearance:none;width:1.75rem;height:1.75rem;margin:.1rem 0 0;border:2px solid var(--navy-3);border-radius:6px;background:#fff center/72% no-repeat;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),border-color .2s}
+.checks input:checked{background-color:var(--green-ink);border-color:var(--green-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4L16 6' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.checks b{display:block;color:var(--navy);font-weight:800;font-size:1.1rem;letter-spacing:-.01em}
+.checks span{display:block;font-size:1rem;color:var(--navy-2)}
+.verdict{margin-top:1rem;padding:.8rem 1rem;border-radius:8px;background:#F4F5FA;font-weight:600;font-size:.98rem;color:var(--navy-2)}
+.verdict.ok{background:var(--green);color:#0C4A30}
+.cases{display:grid;gap:1.4rem}
+.cases h3{display:flex;align-items:center;gap:.5rem}
+.cases p{margin-top:.3rem;font-size:1rem;color:var(--navy-2)}
+.sum{margin-top:.6rem;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .5rem;padding:.5rem .8rem;border-radius:6px;background:var(--cream-2);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.sum i{font-style:normal;font-weight:500;color:var(--camel-ink)}
+
+/* after tick */
+.after{list-style:none;margin-bottom:0;padding:0;display:grid;gap:.9rem}
+.after li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:.75rem;align-items:start}
+.after svg{margin-top:.2rem;color:var(--green-ink)}
+.fname{margin-top:2rem;padding:1.25rem;border-radius:10px;background:#F4F5FA}
+.fname>p{font-weight:700}
+.parts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.parts div{padding:.55rem .8rem;border-radius:6px;background:#fff;border:1px solid var(--line);min-width:0}
+.parts code{display:block;font-family:inherit;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.parts span{display:block;font-size:.82rem;font-weight:600;color:var(--navy-3)}
+.fname small{display:block;margin-top:.9rem;font-size:.92rem;color:var(--navy-2)}
+.notice{margin-top:2rem;border:2px solid var(--coral);border-radius:10px;padding:1.25rem;background:var(--coral-tint)}
+.notice h3{display:flex;gap:.6rem;align-items:flex-start;font-size:1.25rem}
+.notice h3 svg{color:var(--coral-ink);margin-top:.1rem}
+.notice p{margin-top:.5rem;max-width:60ch}
+.folders{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding:0;list-style:none}
+.folders li{display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem;border-radius:6px;background:#fff;border:1px solid #F0B9AF;font-weight:700;font-size:.95rem}
+.folders li.have{border-color:#9AD9B8}
+.folders small{font-weight:600;font-size:.78rem;color:var(--coral-ink)}
+.folders .have small{color:var(--green-ink)}
+.fi{width:1.3rem;height:1rem;border-radius:2px 2px 3px 3px;background:var(--camel);position:relative;flex:none}
+.fi::before{content:"";position:absolute;left:0;top:-3px;width:.55rem;height:4px;border-radius:2px 2px 0 0;background:var(--camel)}
+
+/* wrong */
+.wrong{border-top:2px solid var(--navy)}
+.wrong>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.3rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.wrong h3{font-size:1.08rem}
+.wrong p{color:var(--navy-2);font-size:1rem}
+.wrong p b{color:var(--navy)}
+@media (max-width:700px){.wrong>div{grid-template-columns:1fr}}
+
+/* who */
+.roles{width:100%;border-collapse:collapse;font-size:1rem}
+.roles th,.roles td{text-align:left;padding:.85rem .75rem .85rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+.roles thead th{border-bottom:2px solid var(--navy);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.roles tbody th{font-weight:800;white-space:nowrap;padding-right:1.25rem}
+.roles tr.me th,.roles tr.me td{background:var(--cream)}
+.roles tr.me th{box-shadow:-.75rem 0 0 var(--cream)}
+.roles td{color:var(--navy-2)}
+
+/* expense */
+.types{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.types li{padding:.35rem .75rem;border-radius:6px;background:#F4F5FA;font-size:.92rem;font-weight:600}
+
+/* faq */
+.faq{border-top:2px solid var(--navy)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.05rem 0;cursor:pointer;font-weight:700;font-size:1.08rem;letter-spacing:-.01em;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:.7rem;height:.7rem;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.faq summary:hover{color:var(--link)}
+.faq p{padding:0 0 1.15rem;max-width:64ch;color:var(--navy-2)}
+
+/* confidential */
+.conf{margin-top:clamp(3rem,8vw,5rem);background:var(--navy);color:#fff;padding:clamp(2.5rem,7vw,4rem) 0}
+.conf h2{display:flex;gap:.7rem;align-items:center}
+.conf h2 svg{color:var(--camel);width:1.1em;height:1.1em}
+.conf .wrap>h2+p{margin-top:1rem;max-width:60ch;color:#D8DAEE}
+.conf p b{color:#fff}
+footer{background:var(--navy);color:#A9ADD2;font-size:.85rem;padding:0 0 2.5rem}
+footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>How to check invoices in the Finance sheet</h1>
+    <p class="lead">Hi Mei Yan. The system now finds the invoices for you. Your job is to check each one and tick a box. Here is how.</p>
+    <ol class="steps">
+      <li><b>Open</b><span>Find rows with status “Draft – awaiting check”. Click the Draft URL link.</span></li>
+      <li><b>Check</b><span>Compare the PDF with the bank row: payee, amount, date, PV number.</span></li>
+      <li><b>Tick</b><span>All correct? Tick Checked. Not sure? Do not tick. Write in column K.</span></li>
+      <li><b>Green</b><span>In about 30 minutes the file moves to Finance and the row turns green.</span></li>
+    </ol>
+    <ul class="toc" aria-label="On this page">
+      <li><a href="#video">Video</a></li><li><a href="#flow">The flow</a></li><li><a href="#columns">Columns</a></li><li><a href="#status">Status colours</a></li>
+      <li><a href="#check">What to check</a></li><li><a href="#after">After you tick</a></li><li><a href="#wrong">Something wrong</a></li><li><a href="#faq">Questions</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="video">
+  <div class="wrap">
+    <h2>Watch it once</h2>
+    <p>The video shows one row from yellow to green. The sheet and files in the video are examples, not real data.</p>
+    <figure class="video body">
+      <video controls playsinline preload="metadata" poster="assets/poster.png" width="1280" height="720">
+        <source src="assets/invoice-check.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/invoice-check.mp4">Download the video</a>.
+      </video>
+      <figcaption>85 seconds. No sound. The words are on the screen.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <h2>The flow</h2>
+    <p>Five small steps. You do two of them. The system does the rest.</p>
+    <div class="diagram body">
+      <!-- wide -->
+      <svg class="wide" viewBox="0 0 1000 204" role="img" aria-labelledby="flow-wide-title flow-wide-desc">
+        <title id="flow-wide-title">Invoice check flow</title>
+        <desc id="flow-wide-desc">The system finds the invoice and saves it in Draft. Mei Yan opens and checks it, then ticks Checked. The system moves the file to Finance and the row turns green.</desc>
+        <defs>
+          <marker id="aw" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B6190"/></marker>
+          <marker id="aw-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E85D48"/></marker>
+        </defs>
+        <line x1="180" y1="68" x2="218" y2="68" stroke="#5B6190" stroke-width="1.5" marker-end="url(#aw)"/>
+        <line x1="380" y1="68" x2="418" y2="68" stroke="#E85D48" stroke-width="1.8" marker-end="url(#aw-c)"/>
+        <line x1="580" y1="68" x2="618" y2="68" stroke="#E85D48" stroke-width="1.8" marker-end="url(#aw-c)"/>
+        <line x1="780" y1="68" x2="818" y2="68" stroke="#5B6190" stroke-width="1.5" marker-end="url(#aw)"/>
+
+        <g><rect x="20" y="16" width="160" height="104" rx="6" fill="#fff" stroke="#02094B" stroke-opacity=".45"/>
+          <rect x="32" y="28" width="54" height="16" rx="2" fill="#EEF0F7"/><text x="59" y="39.5" text-anchor="middle" class="d-tag" style="fill:#3A4075">SYSTEM</text>
+          <text x="32" y="68" class="d-name">Finds the invoice</text><text x="32" y="88" class="d-sub">Saves it in Draft.</text><text x="32" y="104" class="d-sub">Adds the Draft URL.</text></g>
+        <g><rect x="220" y="16" width="160" height="104" rx="6" fill="#FBF3E7" stroke="#CEAA7E"/>
+          <rect x="232" y="28" width="34" height="16" rx="2" fill="#02094B"/><text x="249" y="39.5" text-anchor="middle" class="d-tag" style="fill:#fff">YOU</text>
+          <text x="232" y="68" class="d-name">Open and check</text><text x="232" y="88" class="d-sub">Payee, amount,</text><text x="232" y="104" class="d-sub">date, PV number.</text></g>
+        <g><rect x="420" y="16" width="160" height="104" rx="6" fill="#FDEDEA" stroke="#E85D48" stroke-width="2"/>
+          <rect x="432" y="28" width="34" height="16" rx="2" fill="#02094B"/><text x="449" y="39.5" text-anchor="middle" class="d-tag" style="fill:#fff">YOU</text>
+          <text x="432" y="68" class="d-name">Tick Checked</text><text x="432" y="88" class="d-sub">Only when all</text><text x="432" y="104" class="d-sub">is correct.</text></g>
+        <g><rect x="620" y="16" width="160" height="104" rx="6" fill="#fff" stroke="#02094B" stroke-opacity=".45"/>
+          <rect x="632" y="28" width="54" height="16" rx="2" fill="#EEF0F7"/><text x="659" y="39.5" text-anchor="middle" class="d-tag" style="fill:#3A4075">SYSTEM</text>
+          <text x="632" y="68" class="d-name">Moves the file</text><text x="632" y="88" class="d-sub">Draft to Finance,</text><text x="632" y="104" class="d-sub">in about 30 minutes.</text></g>
+        <g><rect x="820" y="16" width="160" height="104" rx="6" fill="#C9EFD9" stroke="#17714A"/>
+          <rect x="832" y="28" width="54" height="16" rx="2" fill="#fff"/><text x="859" y="39.5" text-anchor="middle" class="d-tag" style="fill:#17714A">SYSTEM</text>
+          <text x="832" y="68" class="d-name">Row turns green</text><text x="832" y="88" class="d-sub" style="fill:#0C4A30">Final URL filled.</text><text x="832" y="104" class="d-sub" style="fill:#0C4A30">Status is Done.</text></g>
+
+        <line x1="20" y1="148" x2="980" y2="148" stroke="#DDE1EC"/>
+        <rect x="20" y="168" width="20" height="14" rx="3" fill="#fff" stroke="#02094B" stroke-opacity=".45"/><text x="48" y="180" class="d-leg">The system does it</text>
+        <rect x="200" y="168" width="20" height="14" rx="3" fill="#FBF3E7" stroke="#CEAA7E"/><text x="228" y="180" class="d-leg">You do it</text>
+        <rect x="324" y="168" width="20" height="14" rx="3" fill="#FDEDEA" stroke="#E85D48" stroke-width="2"/><text x="352" y="180" class="d-leg">Your key step</text>
+        <rect x="484" y="168" width="20" height="14" rx="3" fill="#C9EFD9" stroke="#17714A"/><text x="512" y="180" class="d-leg">Finished</text>
+      </svg>
+      <!-- tall (phones) -->
+      <svg class="tall" viewBox="0 0 320 620" role="img" aria-labelledby="flow-tall-title flow-tall-desc">
+        <title id="flow-tall-title">Invoice check flow</title>
+        <desc id="flow-tall-desc">The system finds the invoice and saves it in Draft. Mei Yan opens and checks it, then ticks Checked. The system moves the file to Finance and the row turns green.</desc>
+        <defs>
+          <marker id="at" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B6190"/></marker>
+          <marker id="at-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#E85D48"/></marker>
+        </defs>
+        <line x1="160" y1="88" x2="160" y2="118" stroke="#5B6190" stroke-width="1.5" marker-end="url(#at)"/>
+        <line x1="160" y1="196" x2="160" y2="226" stroke="#E85D48" stroke-width="1.8" marker-end="url(#at-c)"/>
+        <line x1="160" y1="304" x2="160" y2="334" stroke="#E85D48" stroke-width="1.8" marker-end="url(#at-c)"/>
+        <line x1="160" y1="412" x2="160" y2="442" stroke="#5B6190" stroke-width="1.5" marker-end="url(#at)"/>
+
+        <g><rect x="12" y="12" width="296" height="76" rx="6" fill="#fff" stroke="#02094B" stroke-opacity=".45"/>
+          <rect x="24" y="24" width="54" height="16" rx="2" fill="#EEF0F7"/><text x="51" y="35.5" text-anchor="middle" class="d-tag" style="fill:#3A4075">SYSTEM</text>
+          <text x="24" y="60" class="d-name">Finds the invoice</text><text x="24" y="78" class="d-sub">Saves it in Draft. Adds the Draft URL.</text></g>
+        <g><rect x="12" y="120" width="296" height="76" rx="6" fill="#FBF3E7" stroke="#CEAA7E"/>
+          <rect x="24" y="132" width="34" height="16" rx="2" fill="#02094B"/><text x="41" y="143.5" text-anchor="middle" class="d-tag" style="fill:#fff">YOU</text>
+          <text x="24" y="168" class="d-name">Open and check</text><text x="24" y="186" class="d-sub">Payee, amount, date, PV number.</text></g>
+        <g><rect x="12" y="228" width="296" height="76" rx="6" fill="#FDEDEA" stroke="#E85D48" stroke-width="2"/>
+          <rect x="24" y="240" width="34" height="16" rx="2" fill="#02094B"/><text x="41" y="251.5" text-anchor="middle" class="d-tag" style="fill:#fff">YOU</text>
+          <text x="24" y="276" class="d-name">Tick Checked</text><text x="24" y="294" class="d-sub">Only when all is correct.</text></g>
+        <g><rect x="12" y="336" width="296" height="76" rx="6" fill="#fff" stroke="#02094B" stroke-opacity=".45"/>
+          <rect x="24" y="348" width="54" height="16" rx="2" fill="#EEF0F7"/><text x="51" y="359.5" text-anchor="middle" class="d-tag" style="fill:#3A4075">SYSTEM</text>
+          <text x="24" y="384" class="d-name">Moves the file</text><text x="24" y="402" class="d-sub">Draft to Finance, in about 30 minutes.</text></g>
+        <g><rect x="12" y="444" width="296" height="76" rx="6" fill="#C9EFD9" stroke="#17714A"/>
+          <rect x="24" y="456" width="54" height="16" rx="2" fill="#fff"/><text x="51" y="467.5" text-anchor="middle" class="d-tag" style="fill:#17714A">SYSTEM</text>
+          <text x="24" y="492" class="d-name">Row turns green</text><text x="24" y="510" class="d-sub" style="fill:#0C4A30">Final URL filled. Status is Done.</text></g>
+
+        <line x1="12" y1="544" x2="308" y2="544" stroke="#DDE1EC"/>
+        <rect x="12" y="562" width="20" height="14" rx="3" fill="#fff" stroke="#02094B" stroke-opacity=".45"/><text x="40" y="574" class="d-leg">The system does it</text>
+        <rect x="180" y="562" width="20" height="14" rx="3" fill="#FBF3E7" stroke="#CEAA7E"/><text x="208" y="574" class="d-leg">You do it</text>
+        <rect x="12" y="590" width="20" height="14" rx="3" fill="#FDEDEA" stroke="#E85D48" stroke-width="2"/><text x="40" y="602" class="d-leg">Your key step</text>
+        <rect x="180" y="590" width="20" height="14" rx="3" fill="#C9EFD9" stroke="#17714A"/><text x="208" y="602" class="d-leg">Finished</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="columns">
+  <div class="wrap">
+    <h2>What each column means</h2>
+    <p>Sheet: Jaserie Finance YE'2026. Tab: Ambank Statement. Columns A to F are the same as before. Columns H to M are new.</p>
+    <div class="cols body">
+      <div class="col"><span class="l old">A–F</span><div><h3>The bank ledger</h3><span class="who you">You fill, as before</span></div>
+        <div><p>A date, B PV number, C description or payee, D debit, E credit, F balance.</p></div></div>
+      <div class="col"><span class="l">H</span><div><h3>Draft URL</h3><span class="who">System fills</span></div>
+        <div><p>The link to the invoice file the system found. The file sits in Jasper's Draft folder.</p><p>If there are several files, you see one link per line. Open each one.</p></div></div>
+      <div class="col"><span class="l">I</span><div><h3>Checked</h3><span class="who you">Only you tick</span></div>
+        <div><p>A tick box. Tick it when you have checked the invoice and it is correct.</p></div></div>
+      <div class="col"><span class="l">J</span><div><h3>Final URL</h3><span class="who">System fills</span></div>
+        <div><p>The new link to the file in the Finance folder. It fills by itself after you tick.</p></div></div>
+      <div class="col"><span class="l">K</span><div><h3>Question</h3><span class="who">System and you</span></div>
+        <div><p>A note or question about the row. For example, which file belongs to which row.</p><p>Read it, then answer or fix the row. You can also write your own question here for Jasper.</p></div></div>
+      <div class="col"><span class="l">L</span><div><h3>Invoice status</h3><span class="who">System fills</span></div>
+        <div><p>A label that changes by itself. It tells you what the row needs. See the list below.</p></div></div>
+      <div class="col"><span class="l">M</span><div><h3>Expense type <span class="tagnew">NEW</span></h3><span class="who">System fills, you can fix</span></div>
+        <div><p>A category for the accountant. The system chooses one. If it is wrong, pick the right one from the dropdown.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Status colours</h2>
+    <p>Yellow means an invoice is needed. Green means done. Draft rows have no colour.</p>
+    <div class="statuses body">
+      <div class="st y"><div><span class="pill need">Invoice needed</span><small>Row is yellow</small></div><p>Nothing found yet. <b>Nothing to check for now.</b></p></div>
+      <div class="st"><div><span class="pill draft">Draft – awaiting check</span><small>Row has no colour</small></div><p><b>Your turn.</b> Open the Draft URL link and check the invoice.</p></div>
+      <div class="st g"><div><span class="pill done">Done</span><small>Whole row is green</small></div><p>Finished. The file is in the Finance folder.</p></div>
+      <div class="st"><div><span class="pill warn">File missing in Finance folder</span></div><p>The row has a PV number, but the Finance folder has no file with that PV. <b>Upload the slip or receipt you have,</b> or write in column K that there is none.</p></div>
+      <div class="st"><div><span class="pill warn">PV used on 2 rows – please check</span></div><p>Two rows have the same PV number. <b>Give one of them a new number.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <h2>What to check before you tick</h2>
+    <p>Open the PDF. Look at these four things. You can practise with the boxes here.</p>
+    <div class="split body">
+      <div>
+        <ul class="checks" id="practice">
+          <li><label><input type="checkbox"><span><b>Payee name</b><span>The company on the invoice is the same as in the bank row.</span></span></label></li>
+          <li><label><input type="checkbox"><span><b>Amount</b><span>The invoice total is the same as the bank debit.</span></span></label></li>
+          <li><label><input type="checkbox"><span><b>Date</b><span>The invoice date is close to the bank date.</span></span></label></li>
+          <li><label><input type="checkbox"><span><b>PV number</b><span>The PV in the file name is the same as the PV in the row.</span></span></label></li>
+        </ul>
+        <p class="verdict" id="verdict" aria-live="polite">Tick all four to see the answer.</p>
+      </div>
+      <div class="cases">
+        <div><h3>Invoice in foreign money</h3><p>The bank amount is converted to RM, so it will not be exactly the same. Close is fine.</p>
+          <span class="sum">USD 20.00 <i>on invoice</i> is about RM 94.10 <i>in bank</i></span></div>
+        <div><h3>Meta or Facebook ads</h3><p>The bank amount is the invoice amount plus 8% SST.</p>
+          <span class="sum">RM 500.00 <i>invoice</i> + 8% = RM 540.00 <i>in bank</i></span></div>
+        <div><h3>Payment voucher</h3><p>Some payments have no receipt: rent, prepaid reloads, gifts. The system makes a “Payment Voucher” PDF. Jasper approves it. Check it the same way as an invoice.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="after">
+  <div class="wrap">
+    <h2>After you tick</h2>
+    <p>Within about 30 minutes the system does three things. You do not rename or move any file.</p>
+    <ul class="after body">
+      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Moves the file</b> from the Draft folder to the Finance folder in Google Drive, into the month folder, like “Nov 26”.</span></li>
+      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fills Final URL</b> (column J) with the new link.</span></li>
+      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Sets the status to Done</b> and turns the whole row green.</span></li>
+    </ul>
+
+    <div class="fname">
+      <p>Files already have the right name. Here is how to read it:</p>
+      <div class="parts">
+        <div><code>PV2611_15</code><span>PV number (year 26, month 11, no. 15)</span></div>
+        <div><code>TikTok</code><span>Company</span></div>
+        <div><code>Ads</code><span>Type of document</span></div>
+        <div><code>RM1080.00</code><span>Amount</span></div>
+      </div>
+      <small>Full name: PV2611_15 TikTok - Ads - RM1080.00.pdf</small>
+    </div>
+
+    <div class="notice">
+      <h3><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l8.5 15h-17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 8v4.5M10 15.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Create the month folder first</h3>
+      <p>The system never creates folders. Before you tick rows for a month, make sure that month folder is in the Finance folder. Please create these now:</p>
+      <ul class="folders">
+        <li class="have"><span class="fi"></span>Nov 26 <small>ready</small></li>
+        <li><span class="fi"></span>Dec 26 <small>create</small></li>
+        <li><span class="fi"></span>Jan 26 <small>create</small></li>
+        <li><span class="fi"></span>Feb 26 <small>create</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="wrong">
+  <div class="wrap">
+    <h2>When something is wrong</h2>
+    <p>One rule: if you are not sure, do not tick. Write in column K. Jasper reads it and answers.</p>
+    <div class="wrong body">
+      <div><h3>The PDF is the wrong invoice, or the amount is different</h3><p><b>Do not tick.</b> Write the problem in column K (Question). Example: “Amount is RM 120, bank shows RM 100.”</p></div>
+      <div><h3>There are several links and one is wrong</h3><p><b>Do not tick.</b> Write in column K which file is wrong.</p></div>
+      <div><h3>Column K already has a question</h3><p>Read it. Answer it in the same cell, or fix the row.</p></div>
+      <div><h3>Status says “File missing in Finance folder”</h3><p>Upload the slip or receipt you have to the Finance folder. <b>Name it with the PV number.</b> If you have no file, write that in column K.</p></div>
+      <div><h3>Status says “PV used on 2 rows”</h3><p>Change the PV number on one of the two rows.</p></div>
+      <div><h3>The expense type is wrong</h3><p>Pick the right one from the dropdown in column M.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="expense">
+  <div class="wrap">
+    <h2>Expense type, the new column M</h2>
+    <p>This column is being added now. The system fills it. Please fix it when you see a wrong one. These are the choices:</p>
+    <ul class="types">
+      <li>Advertising &amp; marketing</li><li>Stock purchases</li><li>Shipping &amp; logistics</li><li>Software &amp; subscriptions</li><li>Salaries</li>
+      <li>Statutory (KWSP / Perkeso / EIS)</li><li>Tax</li><li>Rent</li><li>Utilities &amp; telco</li><li>Bank &amp; payment charges</li><li>Professional fees</li>
+      <li>Travel</li><li>Refunds</li><li>Loan repayment</li><li>Equipment</li><li>Other</li>
+    </ul>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <h2>Who does what</h2>
+    <div class="body">
+      <table class="roles">
+        <thead><tr><th scope="col">Who</th><th scope="col">Job</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">System</th><td>Finds the invoices and saves them in the Draft folder.</td></tr>
+          <tr class="me"><th scope="row">Mei Yan</th><td>Checks each invoice and ticks Checked.</td></tr>
+          <tr><th scope="row">System</th><td>Moves the file to the Finance folder and turns the row green.</td></tr>
+          <tr><th scope="row">Jasper</th><td>Answers the questions in column K.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq body">
+      <details open><summary>I ticked by mistake. What now?</summary><p>Untick it within 30 minutes and tell Jasper. If the row is already green, the file has moved. Do not try to move it back. Just tell Jasper.</p></details>
+      <details><summary>How long until the row turns green?</summary><p>About 30 minutes after you tick.</p></details>
+      <details><summary>Do I need to rename or move the file?</summary><p>No. The system does it. The file already has the right name.</p></details>
+      <details><summary>The amount is a little different. Can I tick?</summary><p>Yes, in two cases. Foreign money: the bank amount is converted, so close is fine. Meta or Facebook ads: the bank amount is the invoice plus 8% SST. For anything else, do not tick. Ask in column K.</p></details>
+      <details><summary>The row is yellow. Do I need to do something?</summary><p>No. Yellow means the system has not found an invoice yet. There is nothing to check on that row for now.</p></details>
+      <details><summary>The month folder is not in the Finance folder.</summary><p>Create it first, with the same style of name, like “Dec 26”. Then tick the rows for that month.</p></details>
+      <details><summary>The link does not open.</summary><p>Do not tick. Write “link does not open” in column K so Jasper can fix it.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="conf" id="confidential">
+  <div class="wrap">
+    <h2><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="9" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 9V6.5a3.5 3.5 0 017 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Please keep it private</h2>
+    <p>Supplier invoices, proforma invoices and supplier names are <b>confidential company information.</b> Please do not share them, or the links to them, with anyone outside Jaserie. Thank you for your help with this.</p>
+  </div>
+</section>
+<footer><div class="wrap">Made for Mei Yan · Jaserie Enterprise. All names, numbers and files on this page are examples.</div></footer>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#practice input'), v=document.getElementById('verdict');
+  function upd(){ var n=0; boxes.forEach(function(b){ if(b.checked) n++; });
+    if(n===boxes.length){ v.textContent='All four are correct. Now you can tick Checked in the sheet.'; v.className='verdict ok'; }
+    else { v.textContent = n===0 ? 'Tick all four to see the answer.' : n+' of 4 checked. If one is wrong or you are not sure, do not tick in the sheet. Write in column K.'; v.className='verdict'; } }
+  boxes.forEach(function(b){ b.addEventListener('change',upd); });
+})();
+</script>
+</body>
+</html>

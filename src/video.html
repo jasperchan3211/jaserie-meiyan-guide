@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice check explainer (animation source)</title>
+<style>
+@font-face{font-family:'Montserrat';font-weight:400 800;font-style:normal;src:url(../assets/Montserrat.woff2) format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#02094B}
+body{font-family:'Montserrat',sans-serif;color:#02094B;-webkit-font-smoothing:antialiased}
+#frame{position:relative;width:1280px;height:720px;overflow:hidden;background:#E9ECF5}
+#stage{position:absolute;left:0;top:0;width:1280px;height:624px;overflow:hidden}
+.layer{position:absolute;inset:0}
+
+/* captions */
+#cap{position:absolute;left:0;top:624px;width:1280px;height:96px;background:#02094B}
+#cap div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:0 56px;color:#fff;font-weight:600;font-size:27px;line-height:1.3;letter-spacing:-.005em}
+#cap b{font-weight:800;color:#F3D9B4}
+
+/* title + end cards */
+.card{background:#02094B;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.card h1{font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1.05;text-align:center}
+.card p{font-size:26px;font-weight:500;color:#C9CCE6}
+.steps{display:flex;gap:14px;margin-top:22px}
+.steps span{display:flex;align-items:center;gap:12px;background:#111A66;border:1px solid #2F3990;border-radius:12px;padding:14px 20px;font-size:21px;font-weight:700}
+.steps i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#CEAA7E;color:#02094B;font-weight:800;font-size:18px}
+.steps span.go i{background:#2FA873;color:#fff}
+
+/* sheet */
+#cam{position:absolute;left:24px;top:24px;width:1232px;height:576px;transform-origin:0 0}
+#sheet{position:absolute;inset:0;background:#fff;border:1px solid #C9CEDD;border-radius:10px;overflow:hidden;
+  box-shadow:0 10px 30px -12px rgba(2,9,75,.35)}
+.bar{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #DDE1EC;background:#F7F8FC}
+.bar .ico{width:24px;height:30px;border-radius:4px;background:#1F9D62;position:relative}
+.bar .ico::after{content:"";position:absolute;left:5px;right:5px;top:10px;height:12px;border:2px solid #fff;border-radius:1px;
+  background:linear-gradient(#fff,#fff) center/100% 2px no-repeat}
+.bar strong{font-size:17px;font-weight:700}
+.bar em{font-style:normal;font-size:13px;color:#5B6190;margin-left:auto;font-weight:600}
+.grid{display:grid;grid-template-columns:40px 92px 100px 170px 96px 24px 190px 76px 150px 126px 1fr}
+.letters{height:26px;background:#F1F3F9;border-bottom:1px solid #DDE1EC;font-size:12px;font-weight:700;color:#5B6190}
+.letters>div{display:grid;place-items:center;border-right:1px solid #DDE1EC}
+.head{height:40px;font-size:13px;font-weight:800;background:#fff;border-bottom:2px solid #02094B}
+.head>div{display:flex;align-items:center;padding:0 9px;border-right:1px solid #E3E6EF}
+.head .new{background:#FBF3E7}
+.row{position:relative;min-height:52px;font-size:14px;font-weight:500;border-bottom:1px solid #E3E6EF}
+.row>div{position:relative;display:flex;align-items:center;padding:0 9px;border-right:1px solid rgba(2,9,75,.09);min-width:0}
+.row .n,.head .n{justify-content:center;background:#F1F3F9;color:#5B6190;font-size:12px;font-weight:700;padding:0}
+.row .num{justify-content:flex-end;font-variant-numeric:tabular-nums;font-weight:600}
+.row .gap,.head .gap,.letters .gap{background:repeating-linear-gradient(135deg,#F1F3F9 0 4px,#E3E6EF 4px 6px);padding:0}
+.row .c{justify-content:center}
+.fill{position:absolute!important;inset:0 0 0 40px;padding:0!important;border:0!important;pointer-events:none}
+.fill.y{background:#FFF0B8}
+.fill.g{background:#C9EFD9}
+.lnk{color:#1A4FD6;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;font-weight:600;line-height:1.25;
+  display:block;overflow-wrap:anywhere}
+.box{width:20px;height:20px;border:2px solid #5B6190;border-radius:4px;background:#fff;position:relative}
+.box svg{position:absolute;inset:-2px;width:20px;height:20px}
+.box .on{position:absolute;inset:-2px;border-radius:4px;background:#1A6FE0}
+.pill{position:absolute;left:8px;top:50%;margin-top:-13px;height:26px;display:flex;align-items:center;padding:0 8px;border-radius:13px;
+  font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.need{background:#F5C518;color:#3B2E00}
+.pill.draft{background:#fff;border:1.5px solid #02094B;color:#02094B}
+.pill.done{background:#17714A;color:#fff}
+.q{font-size:12.5px;font-weight:600;color:#B03A26;line-height:1.25}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:40px;background:#F1F3F9;border-top:1px solid #DDE1EC;display:flex;align-items:stretch;padding-left:40px;font-size:13px;font-weight:700;color:#5B6190}
+.tabs span{display:flex;align-items:center;padding:0 18px}
+.tabs .act{background:#fff;color:#0E7A49;border-bottom:3px solid #0E7A49}
+.ring{position:absolute;left:38px;right:1px;border:3px solid #E85D48;border-radius:6px;pointer-events:none}
+#cursor{position:absolute;left:0;top:0;width:26px;height:30px;margin:-2px 0 0 -4px;z-index:5;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #E85D48;z-index:4}
+
+/* pdf */
+#pdf{background:rgba(2,9,75,.72);display:flex;align-items:center;justify-content:center;gap:44px}
+.viewer{width:440px;height:560px;background:#3A3F5C;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.viewer .fn{height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;font-size:13.5px;font-weight:600;background:#262A45}
+.pdfi{flex:none;width:20px;height:24px;border-radius:3px;background:#D8402F;color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center}
+.paper{position:relative;margin:18px auto;width:380px;flex:1;background:#fff;border-radius:3px;padding:26px 26px;font-size:14px}
+.paper h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.paper .co{font-size:19px;font-weight:800;margin-top:14px}
+.paper dl{display:grid;grid-template-columns:110px 1fr;row-gap:9px;margin-top:20px;font-size:14px}
+.paper dt{color:#5B6190;font-weight:600}
+.paper dd{font-weight:700}
+.paper .line{display:flex;justify-content:space-between;margin-top:26px;padding:12px 0;border-top:1px solid #C9CEDD;border-bottom:1px solid #C9CEDD;font-weight:600}
+.paper .tot{display:flex;justify-content:space-between;margin-top:16px;font-size:20px;font-weight:800}
+.hl{position:absolute;border:3px solid #E85D48;border-radius:6px;background:rgba(232,93,72,.10)}
+.cmp{width:560px;background:#fff;border-radius:12px;padding:26px 28px}
+.cmp h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.mini{margin-top:14px;display:grid;grid-template-columns:auto auto 1fr auto;gap:0;border:1px solid #C9CEDD;border-radius:6px;overflow:hidden;font-size:15px;font-weight:600}
+.mini span{padding:10px 12px;border-right:1px solid #E3E6EF;white-space:nowrap}
+.mini span:last-child{border:0;font-weight:800}
+.mini small{display:block;font-size:10.5px;font-weight:700;color:#5B6190;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.chk{list-style:none;margin-top:18px;display:grid;gap:10px}
+.chk li{position:relative;display:grid;grid-template-columns:40px 1fr;align-items:center;gap:14px;padding:12px 14px;border:1px solid #DDE1EC;border-radius:8px}
+.chk .dot{width:36px;height:36px;border-radius:50%;border:2px solid #C9CEDD;position:relative}
+.chk .ok{position:absolute;inset:-2px;border-radius:50%;background:#17714A;display:grid;place-items:center}
+.chk b{display:block;font-size:18px;font-weight:800}
+.chk span{font-size:15px;font-weight:500;color:#3A4075}
+
+/* later */
+#later{background:rgba(2,9,75,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff}
+#later h2{font-size:54px;font-weight:800;letter-spacing:-.03em}
+#later p{font-size:24px;font-weight:500;color:#C9CCE6}
+.clock{position:relative;width:150px;height:150px;border-radius:50%;border:8px solid #CEAA7E;background:#111A66}
+.clock i{position:absolute;left:50%;top:50%;width:6px;margin-left:-3px;border-radius:3px;background:#fff;transform-origin:50% 100%}
+.clock .m{height:52px;margin-top:-52px}
+.clock .h{height:34px;margin-top:-34px;background:#CEAA7E;transform:rotate(60deg)}
+.clock::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff}
+
+/* drive */
+#drive{background:#E9ECF5;padding:24px}
+.dwin{position:relative;width:100%;height:100%;background:#fff;border:1px solid #C9CEDD;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px -12px rgba(2,9,75,.35)}
+.dwin .bar strong{font-size:17px}
+.fico{width:28px;height:22px;border-radius:3px 3px 4px 4px;background:#CEAA7E;position:relative;flex:none}
+.fico::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:7px;border-radius:3px 3px 0 0;background:#CEAA7E}
+.fico.fin{background:#17714A}.fico.fin::before{background:#17714A}
+.cols{display:grid;grid-template-columns:1fr 84px 1fr;padding:30px 30px 0;align-items:start}
+.folder{border:1.5px solid #C9CEDD;border-radius:10px;min-height:380px;padding:18px}
+.folder header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #E3E6EF;margin-bottom:14px}
+.folder header b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.folder header small{display:block;font-size:13.5px;font-weight:600;color:#5B6190;margin-top:2px}
+.file{height:60px;display:flex;align-items:center;gap:12px;padding:0 12px;border:1px solid #DDE1EC;border-radius:8px;background:#fff;
+  font-size:15.5px;font-weight:600;margin-bottom:10px;white-space:nowrap}
+.slot{height:60px;border:2px dashed #C9CEDD;border-radius:8px;margin-bottom:10px}
+.file.mv{position:relative;z-index:3;border-color:#E85D48;border-width:2px;box-shadow:0 8px 20px -8px rgba(2,9,75,.45)}
+.mid{display:grid;place-items:center;height:380px}
+.landed{position:absolute;border-radius:10px;background:#C9EFD9}
+</style>
+</head>
+<body>
+<div id="frame">
+<div id="stage">
+
+  <!-- SHEET -->
+  <div class="layer" id="sheetL">
+    <div id="cam">
+      <div id="sheet">
+        <div class="bar"><span class="ico"></span><strong>Jaserie Finance YE'2026</strong><em>Example only – not real data</em></div>
+        <div class="grid letters"><div></div><div>A</div><div>B</div><div>C</div><div>D</div><div class="gap"></div><div>H</div><div>I</div><div>J</div><div>K</div><div>L</div></div>
+        <div class="grid head"><div class="n">1</div><div>Date</div><div>PV no.</div><div>Description</div><div>Debit</div><div class="gap"></div>
+          <div class="new">Draft URL</div><div class="new">Checked</div><div class="new">Final URL</div><div class="new">Question</div><div class="new">Invoice status</div></div>
+
+        <div class="grid row" id="r0"><div class="fill g"></div><div class="n">12</div><div>12/11/2026</div><div>PV2611/12</div><div>Supplier A</div><div class="num">2,450.00</div><div class="gap"></div>
+          <div></div><div class="c"><span class="box"><span class="on"></span><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div><span class="lnk">drive.example/PV2611_12</span></div><div></div><div><span class="pill done">Done</span></div></div>
+
+        <div class="grid row" id="r1"><div class="fill y" id="r1y"></div><div class="fill g" id="r1g"></div><div class="n">15</div><div>15/11/2026</div><div>PV2611/15</div><div>TikTok Ads</div><div class="num">1,080.00</div><div class="gap"></div>
+          <div><span class="lnk" id="r1draft">PV2611_15 TikTok - Ads - RM1080.00.pdf</span></div>
+          <div class="c"><span class="box" id="r1box"><span class="on" id="r1on"></span><svg id="r1tick" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div><span class="lnk" id="r1final">drive.example/PV2611_15</span></div><div></div>
+          <div><span class="pill need" id="r1need">Invoice needed</span><span class="pill draft" id="r1dr">Draft – awaiting check</span><span class="pill done" id="r1done">Done</span></div></div>
+
+        <div class="grid row" id="r2"><div class="n">31</div><div>21/11/2026</div><div>PV2611/31</div><div>EasyParcel top-up</div><div class="num">100.00</div><div class="gap"></div>
+          <div><span class="lnk">PV2611_31 EasyParcel - Receipt - RM100.00.pdf</span></div><div class="c"><span class="box"></span></div><div></div>
+          <div id="r2k"><span class="q" id="r2q">Amount not the same?</span></div><div><span class="pill draft">Draft – awaiting check</span></div></div>
+
+        <div class="grid row" id="r3"><div class="fill y"></div><div class="n">33</div><div>22/11/2026</div><div>PV2611/33</div><div>OpenAI subscription</div><div class="num">99.90</div><div class="gap"></div>
+          <div></div><div class="c"><span class="box"></span></div><div></div><div></div><div><span class="pill need">Invoice needed</span></div></div>
+
+        <div class="grid row"><div class="n">34</div><div>25/11/2026</div><div>PV2611/34</div><div>Office rent</div><div class="num">1,500.00</div><div class="gap"></div>
+          <div><span class="lnk">PV2611_34 Landlord - Payment Voucher - RM1500.00.pdf</span></div><div class="c"><span class="box"></span></div><div></div><div></div><div><span class="pill draft">Draft – awaiting check</span></div></div>
+        <div class="grid row"><div class="fill y"></div><div class="n">35</div><div>27/11/2026</div><div>PV2611/35</div><div>Internet bill</div><div class="num">149.00</div><div class="gap"></div>
+          <div></div><div class="c"><span class="box"></span></div><div></div><div></div><div><span class="pill need">Invoice needed</span></div></div>
+        <div class="grid row"><div class="n">36</div><div></div><div></div><div></div><div></div><div class="gap"></div><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="tabs"><span>Summary</span><span class="act">Ambank Statement</span><span>Notes</span></div>
+
+        <div class="ring" id="ring1" style="top:168px;height:56px"></div>
+        <div class="ring" id="ring2" style="top:220px;height:56px"></div>
+      </div>
+      <div class="rip" id="rip1"></div><div class="rip" id="rip2"></div>
+      <svg id="cursor" viewBox="0 0 26 30"><path d="M4 2l17 13.5-8 .9 4.6 9.2-3.6 1.8-4.6-9.3L4 23.5z" fill="#02094B" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <!-- PDF PREVIEW -->
+  <div class="layer" id="pdf">
+    <div class="viewer">
+      <div class="fn"><span class="pdfi">PDF</span>PV2611_15 TikTok - Ads - RM1080.00.pdf</div>
+      <div class="paper">
+        <h2>TAX INVOICE</h2>
+        <div class="co"><span id="t1">TikTok</span></div>
+        <dl><dt>Bill to</dt><dd>Jaserie Enterprise</dd><dt id="t3a">Invoice date</dt><dd><span id="t3b">14 Nov 2026</span></dd><dt>Invoice no.</dt><dd>INV-000123</dd></dl>
+        <div class="line"><span>Ads – November</span><span>1,080.00</span></div>
+        <div class="tot" id="t2"><span>Total</span><span>RM 1,080.00</span></div>
+        <div class="hl" id="h1"></div>
+        <div class="hl" id="h2"></div>
+        <div class="hl" id="h3"></div>
+      </div>
+    </div>
+    <div class="cmp">
+      <h3>Compare with the bank row</h3>
+      <div class="mini"><span><small>Date</small>15/11/2026</span><span><small>PV no.</small>PV2611/15</span><span><small>Description</small>TikTok Ads</span><span><small>Debit</small>1,080.00</span></div>
+      <ul class="chk">
+        <li><span class="dot"><span class="ok" id="k1"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><b>Payee name</b><span>TikTok on the invoice, TikTok in the bank row</span></div></li>
+        <li><span class="dot"><span class="ok" id="k2"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><b>Amount</b><span>RM 1,080.00 = Debit 1,080.00</span></div></li>
+        <li><span class="dot"><span class="ok" id="k3"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><b>Date</b><span>14 Nov is close to 15 Nov</span></div></li>
+        <li><span class="dot"><span class="ok" id="k4"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><b>PV number</b><span>File name starts with PV2611_15</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DRIVE -->
+  <div class="layer" id="drive">
+    <div class="dwin">
+      <div class="bar"><span class="fico"></span><strong>Google Drive</strong><em>Example only – not real data</em></div>
+      <div class="cols">
+        <div class="folder">
+          <header><span class="fico"></span><div><b>Draft</b><small>The system saves invoices here first</small></div></header>
+          <div class="slot" id="slotA"><div class="file mv" id="mv" style="margin:-2px"><span class="pdfi">PDF</span>PV2611_15 TikTok - Ads - RM1080.00.pdf</div></div>
+          <div class="file"><span class="pdfi">PDF</span>PV2611_31 EasyParcel - Receipt - RM100.00.pdf</div>
+        </div>
+        <div class="mid"><svg width="64" height="28" viewBox="0 0 64 28"><path d="M2 14h54M46 4l11 10-11 10" fill="none" stroke="#E85D48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="folder" id="fin">
+          <header><span class="fico fin"></span><div><b>Finance › Nov 26</b><small>Final home. You create the month folder.</small></div></header>
+          <div class="file"><span class="pdfi">PDF</span>PV2611_09 Supplier B - Invoice - RM640.00.pdf</div>
+          <div class="file"><span class="pdfi">PDF</span>PV2611_12 Supplier A - Invoice - RM2450.00.pdf</div>
+          <div class="slot" id="slotB"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30 MIN LATER -->
+  <div class="layer" id="later">
+    <div class="clock"><i class="h"></i><i class="m" id="hand"></i></div>
+    <h2>About 30 minutes later…</h2>
+    <p>You do nothing. The system works by itself.</p>
+  </div>
+
+  <!-- TITLE -->
+  <div class="layer card" id="title">
+    <h1>How to check invoices</h1>
+    <p>Jaserie Finance sheet · Ambank Statement tab</p>
+    <div class="steps"><span><i>1</i>Open the link</span><span><i>2</i>Check the PDF</span><span><i>3</i>Tick Checked</span><span class="go"><i>4</i>Row turns green</span></div>
+  </div>
+
+  <!-- END -->
+  <div class="layer card" id="end">
+    <h1>Open. Check. Tick.<br>Wait for green.</h1>
+    <p>Not sure? Do not tick. Write your question in column K.</p>
+  </div>
+</div>
+
+<div id="cap">
+  <div id="c0">A short guide for Mei Yan · about 85 seconds</div>
+  <div id="c1">This is the <b>Ambank Statement</b> tab. Fill in columns A to F as usual.</div>
+  <div id="c2">A <b>yellow</b> row means <b>Invoice needed</b>. The system is still looking for the invoice.</div>
+  <div id="c3">When it finds the invoice, a link appears in <b>Draft URL</b>. Status changes to <b>Draft – awaiting check</b>.</div>
+  <div id="c4"><b>Step 1.</b> &nbsp;Click the Draft URL link to open the PDF.</div>
+  <div id="c5"><b>Step 2.</b> &nbsp;Check the invoice against the bank row. Look at 4 things.</div>
+  <div id="c6">The payee name is right. The amount is the same as the bank <b>Debit</b>.</div>
+  <div id="c7">The date is close to the bank date. The PV number is the same. All correct!</div>
+  <div id="c8"><b>Step 3.</b> &nbsp;All correct? Tick <b>Checked</b>. Only you tick this box.</div>
+  <div id="c9">Not sure, or something is wrong? <b>Do not tick.</b> Write the problem in <b>Question</b> (column K).</div>
+  <div id="c10">After you tick, just wait. The system does the rest.</div>
+  <div id="c11">The system moves the file from the <b>Draft</b> folder to <b>Finance › Nov 26</b>.</div>
+  <div id="c12">You do not need to rename or move any file.</div>
+  <div id="c13"><b>Step 4.</b> &nbsp;Final URL is filled, status is <b>Done</b>, and the whole row turns <b>green</b>.</div>
+  <div id="c14">That's all. Thank you, Mei Yan!</div>
+</div>
+</div>
+
+<script>
+const DUR = 85;
+const $ = s => document.querySelector(s);
+const tracks = [];
+const ease = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+function K(sel, prop, kfs){ const el = typeof sel==='string' ? $(sel) : sel; tracks.push({el,prop,kfs}); }
+function fade(sel, tin, tout, d=.45){ const k=[[tin,0],[tin+d,1]]; if(tout!=null){k.push([tout,1],[tout+d,0]);} K(sel,'opacity',k); }
+function val(k,t){ if(t<=k[0][0]) return k[0][1]; for(let i=0;i<k.length-1;i++){ if(t<k[i+1][0]){ const p=(t-k[i][0])/(k[i+1][0]-k[i][0]); return k[i][1]+(k[i+1][1]-k[i][1])*ease(p);} } return k[k.length-1][1]; }
+
+// positions measured before any transform is applied
+const camBox = $('#cam').getBoundingClientRect();
+function at(sel, fx=.5, fy=.5){ const r=$(sel).getBoundingClientRect(); return [r.left-camBox.left+r.width*fx, r.top-camBox.top+r.height*fy]; }
+const pLink = at('#r1draft', .35, .6), pBox = at('#r1box', .8, .85), pK = at('#r2k', .45, .55), pStart=[900,330];
+const paper=$('.paper').getBoundingClientRect();
+function hl(h, els, pad=8){ const rs=els.map(e=>$(e).getBoundingClientRect()); const l=Math.min(...rs.map(r=>r.left)), t=Math.min(...rs.map(r=>r.top)), r=Math.max(...rs.map(r=>r.right)), b=Math.max(...rs.map(r=>r.bottom));
+  const e=$(h); e.style.left=(l-paper.left-pad)+'px'; e.style.top=(t-paper.top-pad+2)+'px'; e.style.width=(r-l+pad*2)+'px'; e.style.height=(b-t+pad*2-4)+'px'; }
+hl('#h1',['#t1']); hl('#h2',['#t2']); hl('#h3',['#t3a','#t3b']);
+document.querySelectorAll('#cap div').forEach(d=>{ d.innerHTML='<span>'+d.innerHTML+'</span>'; });
+const a = $('#slotA').getBoundingClientRect(), b = $('#slotB').getBoundingClientRect();
+const mvDX = b.left-a.left, mvDY = b.top-a.top;
+
+// ---- timeline ----
+// cards
+K('#title','opacity',[[0,1],[4.6,1],[5.1,0]]);
+fade('#end',78,null,.6);
+// camera: Z = zoomed on the working columns
+const Z={x:-536,y:20,s:1.45};
+K('#cam','x',[[10.5,0],[12,Z.x],[54.6,Z.x],[55.4,0],[60,0],[60.1,Z.x]]);
+K('#cam','y',[[10.5,0],[12,Z.y],[54.6,Z.y],[55.4,0],[60,0],[60.1,Z.y]]);
+K('#cam','s',[[10.5,1],[12,Z.s],[54.6,Z.s],[55.4,1],[60,1],[60.1,Z.s]]);
+// row 1 states
+K('#ring1','opacity',[[12,0],[12.5,1],[15.5,1],[16,0]]);
+K('#r1y','opacity',[[18.2,1],[19,0]]);
+K('#r1draft','opacity',[[17,0],[17.5,1]]);
+K('#r1draft','s',[[17,.8],[17.6,1]]);
+K('#r1need','opacity',[[18.2,1],[18.6,0]]);
+K('#r1dr','opacity',[[18.3,0],[18.7,1],[72.8,1],[73.2,0]]);
+K('#r1on','opacity',[[44.05,0],[44.2,1]]);
+K('#r1tick','opacity',[[44.05,0],[44.25,1]]);
+K('#r1box','s',[[44,1],[44.15,1.35],[44.5,1]]);
+K('#r1final','opacity',[[71.5,0],[72,1]]);
+K('#r1final','s',[[71.5,.8],[72.1,1]]);
+K('#r1done','opacity',[[72.9,0],[73.3,1]]);
+K('#r1g','opacity',[[73.6,0],[74.6,1]]);
+// row 2 question
+K('#ring2','opacity',[[48.4,0],[48.9,1],[54,1],[54.4,0]]);
+K('#r2q','clip',[[50.3,0],[52.3,1]]);
+// cursor
+K('#cursor','opacity',[[22.5,0],[22.9,1],[53.6,1],[54,0]]);
+K('#cursor','x',[[22.6,pStart[0]],[24.2,pLink[0]],[42,pLink[0]],[43.5,pBox[0]],[48.5,pBox[0]],[50,pK[0]]]);
+K('#cursor','y',[[22.6,pStart[1]],[24.2,pLink[1]],[42,pLink[1]],[43.5,pBox[1]],[48.5,pBox[1]],[50,pK[1]]]);
+K('#rip1','x',[[0,pLink[0]]]); K('#rip1','y',[[0,pLink[1]]]);
+K('#rip1','opacity',[[24.5,0],[24.55,1],[25.1,0]]); K('#rip1','s',[[24.5,.3],[25.1,1.5]]);
+K('#rip2','x',[[0,pBox[0]]]); K('#rip2','y',[[0,pBox[1]]]);
+K('#rip2','opacity',[[43.95,0],[44,1],[44.6,0]]); K('#rip2','s',[[43.95,.3],[44.6,1.5]]);
+// pdf
+fade('#pdf',25,41,.5);
+K('#pdf .viewer','y',[[25,40],[25.7,0]]);
+K('#pdf .cmp','opacity',[[27,0],[27.6,1]]);
+K('#pdf .cmp','x',[[27,30],[27.7,0]]);
+[['#k1','#h1',31.5],['#k2','#h2',33.5],['#k3','#h3',36.2],['#k4',null,38.4]].forEach(([k,h,t])=>{
+  K(k,'opacity',[[t,0],[t+.25,1]]); K(k,'s',[[t,.4],[t+.35,1]]);
+  if(h) K(h,'opacity',[[t-.5,0],[t-.2,1],[t+1.9,1],[t+2.2,0]]);
+});
+// later
+fade('#later',54.5,59.6,.5);
+K('#hand','r',[[55,0],[59.5,180]]);
+// drive
+fade('#drive',59.5,70,.5);
+K('#mv','x',[[61.6,0],[64,mvDX]]);
+K('#mv','y',[[61.6,0],[62.8,mvDY-46],[64,mvDY]]);
+K('#mv','s',[[61.6,1],[62.8,1.05],[64,1]]);
+// captions
+[[0,4.4],[5.2,10.3],[10.6,15.8],[16.1,22.2],[22.6,26.8],[27.1,30.9],[31.2,35.7],[36,40.8],[41.4,47.8],[48.1,54.2],
+ [54.6,59.3],[59.7,64.8],[65.1,69.8],[70.3,77.6],[78.2,null]].forEach(([i,o],n)=>fade('#c'+n,i,o,.3));
+
+function seek(t){
+  const st = new Map();
+  for(const tr of tracks){ let o=st.get(tr.el); if(!o){o={};st.set(tr.el,o);} o[tr.prop]=val(tr.kfs,t); }
+  for(const [el,o] of st){
+    if('opacity' in o){ el.style.opacity=o.opacity.toFixed(3); el.style.visibility=o.opacity<=0.001?'hidden':'visible'; }
+    if('x' in o||'y' in o||'s' in o||'r' in o){
+      el.style.transform=`translate(${(o.x||0).toFixed(2)}px,${(o.y||0).toFixed(2)}px) scale(${(o.s==null?1:o.s).toFixed(4)}) rotate(${(o.r||0).toFixed(2)}deg)`; }
+    if('clip' in o){ el.style.clipPath=`inset(0 ${((1-o.clip)*100).toFixed(1)}% 0 0)`; }
+  }
+  return t;
+}
+window.seek=seek; window.DUR=DUR;
+const m = location.hash.match(/t=([\d.]+)/);
+if(m){ seek(parseFloat(m[1])); }
+else if(location.hash==='#rec'){ seek(0); }
+else { const t0=performance.now(); (function loop(){ const t=((performance.now()-t0)/1000)%DUR; seek(t); requestAnimationFrame(loop); })(); }
+document.fonts.ready.then(()=>{ window.READY=true; });
+</script>
+</body>
+</html>
