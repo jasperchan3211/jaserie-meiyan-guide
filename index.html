@@ -143,6 +143,38 @@ svg.i{flex:none;width:1.25em;height:1.25em}
 .fi{width:1.3rem;height:1rem;border-radius:2px 2px 3px 3px;background:var(--camel);position:relative;flex:none}
 .fi::before{content:"";position:absolute;left:0;top:-3px;width:.55rem;height:4px;border-radius:2px 2px 0 0;background:var(--camel)}
 
+/* folders */
+.fold2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:700px){.fold2{grid-template-columns:minmax(0,1fr)}}
+.fcard{display:block;padding:1.25rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);text-decoration:none}
+.fcard:hover{border-color:var(--navy)}
+.fcard.fin{background:var(--green);border-color:#9AD9B8}
+.fcard .tag{display:inline-block;padding:.12rem .55rem;border-radius:4px;background:var(--navy);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.fcard h3{margin-top:.6rem;font-size:1.3rem}
+.fcard p{margin-top:.4rem;font-size:1rem;color:var(--navy-2)}
+.fcard .go{display:block;margin-top:.8rem;font-weight:800;color:var(--link)}
+
+/* multi files */
+.multi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+@media (max-width:860px){.multi{grid-template-columns:minmax(0,1fr)}}
+.multi>*,.nums li>span,.cellmock .pop div span:last-child{min-width:0}
+.cellmock{border:1px solid var(--line);border-radius:10px;padding:1rem;background:#F4F5FA;font-size:.95rem}
+.cellmock .hdr{font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-3)}
+.cellmock .cell{margin-top:.4rem;padding:.35rem .6rem;border:2px solid var(--link);background:#FFF6C2;color:var(--link);text-decoration:underline;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cellmock .pop{margin-top:.5rem;padding:.4rem;border-radius:10px;background:#fff;box-shadow:0 8px 24px -10px rgba(2,9,75,.35)}
+.cellmock .pop div{display:flex;gap:.6rem;align-items:center;padding:.55rem .5rem;font-weight:700;color:var(--link);min-width:0}
+.cellmock .pop div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cellmock .pdf{flex:none;padding:.05rem .3rem;border-radius:3px;background:#E5372B;color:#fff;font-size:.65rem;font-weight:800;text-decoration:none}
+.cellmock small{display:block;margin-top:.6rem;color:var(--navy-3);font-weight:600}
+.nums{margin:0;padding:0;list-style:none;counter-reset:n;border-top:2px solid var(--navy)}
+.nums li{counter-increment:n;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.nums li::before{content:counter(n);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
+.nums b{display:block;font-weight:800;font-size:1.08rem}
+.nums span{display:block;color:var(--navy-2);font-size:1rem}
+.nums code{font-family:inherit;font-weight:700;background:var(--cream-2);padding:.05rem .35rem;border-radius:4px}
+.tipbox{margin-top:1.5rem;padding:1rem 1.15rem;border-radius:8px;background:var(--cream-2);border:1px solid #E6D6BF;font-size:1rem}
+.tipbox b{font-weight:800}
+
 /* wrong */
 .wrong{border-top:2px solid var(--navy)}
 .wrong>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:.3rem 2rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
@@ -190,7 +222,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
 <header class="hero">
   <div class="wrap">
     <h1>How to check invoices in the Finance sheet</h1>
-    <p class="lead">Hi Mei Yan. The system now finds the invoices for you. Your job is to check each one and tick a box. Here is how.</p>
+    <p class="lead">Hi Mei Yan. The system now finds most invoices for you. Your job is to check each one and tick a box. When you find an invoice yourself, you can still add it. Here is how.</p>
     <ol class="steps">
       <li><b>Open</b><span>Find rows with status “Draft – awaiting check”. Click the Draft URL link.</span></li>
       <li><b>Check</b><span>Compare the PDF with the bank row: payee, amount, date, PV number.</span></li>
@@ -198,13 +230,30 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
       <li><b>Green</b><span>In about 30 minutes the file moves to Finance and the row turns green.</span></li>
     </ol>
     <ul class="toc" aria-label="On this page">
-      <li><a href="#video">Video</a></li><li><a href="#flow">The flow</a></li><li><a href="#columns">Columns</a></li><li><a href="#status">Status colours</a></li>
-      <li><a href="#check">What to check</a></li><li><a href="#after">After you tick</a></li><li><a href="#wrong">Something wrong</a></li><li><a href="#faq">Questions</a></li>
+      <li><a href="#folders">The 2 folders</a></li><li><a href="#video">Video</a></li><li><a href="#flow">The flow</a></li><li><a href="#columns">Columns</a></li><li><a href="#status">Status colours</a></li>
+      <li><a href="#check">What to check</a></li><li><a href="#multi">2 or more files</a></li><li><a href="#add">Add an invoice yourself</a></li><li><a href="#after">After you tick</a></li><li><a href="#wrong">Something wrong</a></li><li><a href="#faq">Questions</a></li>
     </ul>
   </div>
 </header>
 
 <main>
+<section id="folders">
+  <div class="wrap">
+    <h2>The 2 folders</h2>
+    <p>Every invoice is in one of these two Google Drive folders. Both have one folder per month, like “Nov 26”. The links only open for people who have access.</p>
+    <div class="fold2 body">
+      <a class="fcard" href="https://drive.google.com/drive/folders/1kVQFM_uQNhyayijrRTUwles-kEWexfgc" target="_blank" rel="noopener">
+        <span class="tag">1 · Draft</span><h3>Invoices/Expenses</h3>
+        <p>Waiting for your check. The system saves each invoice it finds here first. Do not move or rename files here.</p>
+        <span class="go">Open Draft folder →</span></a>
+      <a class="fcard fin" href="https://drive.google.com/drive/folders/1596OgSkyeIP3t_RGG9KzLIVeWggrXSv2" target="_blank" rel="noopener">
+        <span class="tag">2 · Final</span><h3>Finance</h3>
+        <p>Checked and finished. Files move here after you tick. Files you find yourself also go here. Open it with the company finance Google account.</p>
+        <span class="go">Open Finance folder →</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="video">
   <div class="wrap">
     <h2>Watch it once</h2>
@@ -310,7 +359,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
       <div class="col"><span class="l">I</span><div><h3>Checked</h3><span class="who you">Only you tick</span></div>
         <div><p>A tick box. Tick it when you have checked the invoice and it is correct.</p></div></div>
       <div class="col"><span class="l">J</span><div><h3>Final URL</h3><span class="who">System fills</span></div>
-        <div><p>The new link to the file in the Finance folder. It fills by itself after you tick.</p></div></div>
+        <div><p>The new link to the file in the Finance folder. It fills by itself after you tick.</p><p>When you add a file yourself, you paste the link here.</p></div></div>
       <div class="col"><span class="l">K</span><div><h3>Question</h3><span class="who">System and you</span></div>
         <div><p>A note or question about the row. For example, which file belongs to which row.</p><p>Read it, then answer or fix the row. You can also write your own question here for Jasper.</p></div></div>
       <div class="col"><span class="l">L</span><div><h3>Invoice status</h3><span class="who">System fills</span></div>
@@ -326,10 +375,10 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
     <h2>Status colours</h2>
     <p>Yellow means an invoice is needed. Green means done. Draft rows have no colour.</p>
     <div class="statuses body">
-      <div class="st y"><div><span class="pill need">Invoice needed</span><small>Row is yellow</small></div><p>Nothing found yet. <b>Nothing to check for now.</b></p></div>
+      <div class="st y"><div><span class="pill need">Invoice needed</span><small>Row is yellow</small></div><p>Nothing found yet. <b>Have the invoice? <a href="#add">Add it yourself.</a></b></p></div>
       <div class="st"><div><span class="pill draft">Draft – awaiting check</span><small>Row has no colour</small></div><p><b>Your turn.</b> Open the Draft URL link and check the invoice.</p></div>
       <div class="st g"><div><span class="pill done">Done</span><small>Whole row is green</small></div><p>Finished. The file is in the Finance folder.</p></div>
-      <div class="st"><div><span class="pill warn">File missing in Finance folder</span></div><p>The row has a PV number, but the Finance folder has no file with that PV. <b>Upload the slip or receipt you have,</b> or write in column K that there is none.</p></div>
+      <div class="st"><div><span class="pill warn">File missing in Finance folder</span></div><p>The row has a PV number, but the Finance folder has no file with that PV. <b><a href="#add">Add the slip or receipt you have,</a></b> or write in column K that there is none.</p></div>
       <div class="st"><div><span class="pill warn">PV used on 2 rows – please check</span></div><p>Two rows have the same PV number. <b>Give one of them a new number.</b></p></div>
     </div>
   </div>
@@ -360,6 +409,47 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
   </div>
 </section>
 
+<section id="multi">
+  <div class="wrap">
+    <h2>Rows with 2 or more files</h2>
+    <p>Some rows have more than one file. For example: the bank transfer receipt plus the supplier invoice, a deposit and a balance invoice, or a statement plus a tax invoice. Check every file before you tick.</p>
+    <div class="multi body">
+      <div class="cellmock" aria-label="Example: a Draft URL cell with two files">
+        <span class="hdr">H · Draft URL</span>
+        <div class="cell">https://drive.google…</div>
+        <div class="pop">
+          <div><span class="pdf">PDF</span><span>PV2606_04 Google - Statement…</span></div>
+          <div><span class="pdf">PDF</span><span>PV2606_04 Google - Tax invoice… (2)</span></div>
+        </div>
+        <small>Click the cell. A list opens with one line per file. Example only.</small>
+      </div>
+      <ol class="nums">
+        <li><span><b>Click the Draft URL cell</b><span>Google Sheets shows a list of all the files. Two lines = two files.</span></span></li>
+        <li><span><b>Open every file</b><span>Not only the first one. The second file name ends with (2), the third with (3).</span></span></li>
+        <li><span><b>Check that all files belong to this row</b><span>Same payee and PV. Together they explain the bank amount.</span></span></li>
+        <li><span><b>All correct? Tick once</b><span>All the files move to Finance together. One file wrong? Do not tick. Write in column K which one.</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="add">
+  <div class="wrap">
+    <h2>Add an invoice yourself</h2>
+    <p>For a yellow row or a “File missing” row, when you have the invoice or slip. For example from the finance email, a supplier, a payslip, or a KWSP, Perkeso or LHDN slip.</p>
+    <div class="body">
+      <ol class="nums">
+        <li><span><b>Find the file</b><span>Look in the finance email, the supplier’s portal or chat, or the payroll and statutory slips. Save it as PDF or image.</span></span></li>
+        <li><span><b>Name it with the PV</b><span>Like <code>PV2611_15 Grab - RM45.20.pdf</code>. A second file for the same row: add (2) at the end.</span></span></li>
+        <li><span><b>Upload it to the Finance folder</b><span>Into the month of the bank date, like “Nov 26”. Not the Draft folder.</span></span></li>
+        <li><span><b>Paste the link in column J</b><span>In Drive: right-click the file, Share, Copy link. Paste it in Final URL (J). Two files: one link per line.</span></span></li>
+        <li><span><b>Tick Checked and type Done in column L</b><span>The row turns green. The system will leave this row alone.</span></span></li>
+      </ol>
+      <p class="tipbox"><b>Do not paste links in column H.</b> H is only for files the system found. The system cannot move a file you put there. <b>No file at all?</b> Write “no receipt” in column K. Jasper may make a payment voucher.</p>
+    </div>
+  </div>
+</section>
+
 <section id="after">
   <div class="wrap">
     <h2>After you tick</h2>
@@ -386,7 +476,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
       <p>The system never creates folders. Before you tick rows for a month, make sure that month folder is in the Finance folder. Please create these now:</p>
       <ul class="folders">
         <li class="have"><span class="fi"></span>Nov 26 <small>ready</small></li>
-        <li><span class="fi"></span>Dec 26 <small>create</small></li>
+        <li class="have"><span class="fi"></span>Dec 26 <small>ready</small></li>
         <li><span class="fi"></span>Jan 26 <small>create</small></li>
         <li><span class="fi"></span>Feb 26 <small>create</small></li>
       </ul>
@@ -402,7 +492,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
       <div><h3>The PDF is the wrong invoice, or the amount is different</h3><p><b>Do not tick.</b> Write the problem in column K (Question). Example: “Amount is RM 120, bank shows RM 100.”</p></div>
       <div><h3>There are several links and one is wrong</h3><p><b>Do not tick.</b> Write in column K which file is wrong.</p></div>
       <div><h3>Column K already has a question</h3><p>Read it. Answer it in the same cell, or fix the row.</p></div>
-      <div><h3>Status says “File missing in Finance folder”</h3><p>Upload the slip or receipt you have to the Finance folder. <b>Name it with the PV number.</b> If you have no file, write that in column K.</p></div>
+      <div><h3>Status says “File missing in Finance folder”</h3><p>Follow the 5 steps in <a href="#add">Add an invoice yourself</a>. If you have no file, write that in column K.</p></div>
       <div><h3>Status says “PV used on 2 rows”</h3><p>Change the PV number on one of the two rows.</p></div>
       <div><h3>The expense type is wrong</h3><p>Pick the right one from the dropdown in column M.</p></div>
     </div>
@@ -429,7 +519,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
         <thead><tr><th scope="col">Who</th><th scope="col">Job</th></tr></thead>
         <tbody>
           <tr><th scope="row">System</th><td>Finds the invoices and saves them in the Draft folder.</td></tr>
-          <tr class="me"><th scope="row">Mei Yan</th><td>Checks each invoice and ticks Checked.</td></tr>
+          <tr class="me"><th scope="row">Mei Yan</th><td>Checks each invoice and ticks Checked. Adds invoices she finds herself.</td></tr>
           <tr><th scope="row">System</th><td>Moves the file to the Finance folder and turns the row green.</td></tr>
           <tr><th scope="row">Jasper</th><td>Answers the questions in column K.</td></tr>
         </tbody>
@@ -444,9 +534,9 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
     <div class="faq body">
       <details open><summary>I ticked by mistake. What now?</summary><p>Untick it within 30 minutes and tell Jasper. If the row is already green, the file has moved. Do not try to move it back. Just tell Jasper.</p></details>
       <details><summary>How long until the row turns green?</summary><p>About 30 minutes after you tick.</p></details>
-      <details><summary>Do I need to rename or move the file?</summary><p>No. The system does it. The file already has the right name.</p></details>
+      <details><summary>Do I need to rename or move the file?</summary><p>No, not for files the system found. It does it, and the file already has the right name. Only files you add yourself need a PV name.</p></details>
       <details><summary>The amount is a little different. Can I tick?</summary><p>Yes, in two cases. Foreign money: the bank amount is converted, so close is fine. Meta or Facebook ads: the bank amount is the invoice plus 8% SST. For anything else, do not tick. Ask in column K.</p></details>
-      <details><summary>The row is yellow. Do I need to do something?</summary><p>No. Yellow means the system has not found an invoice yet. There is nothing to check on that row for now.</p></details>
+      <details><summary>The row is yellow. Do I need to do something?</summary><p>Only if you have the invoice. Then <a href="#add">add it yourself</a>. If not, leave it. Yellow means the system has not found an invoice yet.</p></details>
       <details><summary>The month folder is not in the Finance folder.</summary><p>Create it first, with the same style of name, like “Dec 26”. Then tick the rows for that month.</p></details>
       <details><summary>The link does not open.</summary><p>Do not tick. Write “link does not open” in column K so Jasper can fix it.</p></details>
     </div>
