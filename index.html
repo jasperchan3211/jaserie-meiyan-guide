@@ -363,7 +363,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
       <div class="col"><span class="l">K</span><div><h3>Question</h3><span class="who">System and you</span></div>
         <div><p>A note or question about the row. For example, which file belongs to which row.</p><p>Read it, then answer or fix the row. You can also write your own question here for Jasper.</p></div></div>
       <div class="col"><span class="l">L</span><div><h3>Invoice status</h3><span class="who">System fills</span></div>
-        <div><p>A label that changes by itself. It tells you what the row needs. See the list below.</p></div></div>
+        <div><p>A dropdown. The system sets it by itself and it tells you what the row needs. See the list below. You only pick “✅ Done” when you add a file yourself.</p></div></div>
       <div class="col"><span class="l">M</span><div><h3>Expense type <span class="tagnew">NEW</span></h3><span class="who">System fills, you can fix</span></div>
         <div><p>A category for the accountant. The system chooses one. If it is wrong, pick the right one from the dropdown.</p></div></div>
     </div>
@@ -377,7 +377,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
     <div class="statuses body">
       <div class="st y"><div><span class="pill need">Invoice needed</span><small>Row is yellow</small></div><p>Nothing found yet. <b>Have the invoice? <a href="#add">Add it yourself.</a></b></p></div>
       <div class="st"><div><span class="pill draft">Draft – awaiting check</span><small>Row has no colour</small></div><p><b>Your turn.</b> Open the Draft URL link and check the invoice.</p></div>
-      <div class="st g"><div><span class="pill done">Done</span><small>Whole row is green</small></div><p>Finished. The file is in the Finance folder.</p></div>
+      <div class="st g"><div><span class="pill done">✅ Done</span><small>Whole row is green</small></div><p>Finished. The file is in the Finance folder.</p></div>
       <div class="st"><div><span class="pill warn">File missing in Finance folder</span></div><p>The row has a PV number, but the Finance folder has no file with that PV. <b><a href="#add">Add the slip or receipt you have,</a></b> or write in column K that there is none.</p></div>
       <div class="st"><div><span class="pill warn">PV used on 2 rows – please check</span></div><p>Two rows have the same PV number. <b>Give one of them a new number.</b></p></div>
     </div>
@@ -443,7 +443,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
         <li><span><b>Name it with the PV</b><span>Like <code>PV2611_15 Grab - RM45.20.pdf</code>. A second file for the same row: add (2) at the end.</span></span></li>
         <li><span><b>Upload it to the Finance folder</b><span>Into the month of the bank date, like “Nov 26”. Not the Draft folder.</span></span></li>
         <li><span><b>Paste the link in column J</b><span>In Drive: right-click the file, Share, Copy link. Paste it in Final URL (J). Two files: one link per line.</span></span></li>
-        <li><span><b>Tick Checked and type Done in column L</b><span>The row turns green. The system will leave this row alone.</span></span></li>
+        <li><span><b>Tick Checked and pick “✅ Done” in column L</b><span>The row turns green. The system will leave this row alone.</span></span></li>
       </ol>
       <p class="tipbox"><b>Do not paste links in column H.</b> H is only for files the system found. The system cannot move a file you put there. <b>No file at all?</b> Write “no receipt” in column K. Jasper may make a payment voucher.</p>
     </div>
@@ -457,7 +457,7 @@ footer .wrap{border-top:1px solid #2A3280;padding-top:1.25rem}
     <ul class="after body">
       <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Moves the file</b> from the Draft folder to the Finance folder in Google Drive, into the month folder, like “Nov 26”.</span></li>
       <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Fills Final URL</b> (column J) with the new link.</span></li>
-      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Sets the status to Done</b> and turns the whole row green.</span></li>
+      <li><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Sets the status to ✅ Done</b> and turns the whole row green.</span></li>
     </ul>
 
     <div class="fname">
